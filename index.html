@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🌸 LUMINARA - 370 Question Bank 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;height:100%}
+body{font-family:'Tajawal','Amiri',serif;background:linear-gradient(135deg,#FAF0E6 0%,#F5E6D3 50%,#E8D5B7 100%);min-height:100vh;color:#3a2418;position:relative}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(circle at 20% 30%,rgba(212,175,55,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(114,47,55,0.06) 0%,transparent 50%);pointer-events:none;z-index:0}
+.gold-particles{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden}
+.gold-particle{position:absolute;width:4px;height:4px;background:radial-gradient(circle,#FFD700,#D4AF37);border-radius:50%;animation:floatUp 8s infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(100vh) scale(0);opacity:0}20%{opacity:1}80%{opacity:0.8}100%{transform:translateY(-100px) scale(1);opacity:0}}
+.page{display:none;min-height:100vh;position:relative;z-index:1;padding-bottom:70px}
+.page.active{display:block;animation:pageIn .6s cubic-bezier(.4,0,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.telegram-link{position:fixed;top:12px;left:12px;z-index:999;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#D4AF37,#B8941F);color:#3a2418;text-decoration:none;padding:8px 14px;border-radius:25px;font-size:12px;font-weight:700;box-shadow:0 4px 15px rgba(212,175,55,0.4),0 0 20px rgba(212,175,55,0.2);border:2px solid #FAF0E6;transition:all .3s;animation:tgPulse 2s infinite alternate}
+.telegram-link:hover{transform:scale(1.08);box-shadow:0 6px 25px rgba(212,175,55,0.7)}
+.telegram-link svg{width:18px;height:18px;fill:#3a2418}
+@keyframes tgPulse{from{box-shadow:0 4px 15px rgba(212,175,55,0.4),0 0 10px rgba(212,175,55,0.1)}to{box-shadow:0 4px 25px rgba(212,175,55,0.7),0 0 25px rgba(212,175,55,0.4)}}
+#welcomePage{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:10px;text-align:center;background:radial-gradient(ellipse at center bottom,#2d1810 0%,#1a0f0a 70%,#0a0604 100%);position:relative;overflow:hidden}
+#welcomePage.active{display:flex !important}
+.stars-bg{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 3s infinite}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+.minaret-container{position:relative;width:120px;height:220px;margin-bottom:5px;perspective:1000px}
+.minaret{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:50px;height:180px;background:linear-gradient(90deg,#8B6F47 0%,#C9A961 30%,#E8D5A8 50%,#C9A961 70%,#8B6F47 100%);clip-path:polygon(30% 0%,70% 0%,85% 100%,15% 100%);box-shadow:inset -10px 0 20px rgba(0,0,0,.3),0 0 30px rgba(212,175,55,0.2);transform-style:preserve-3d}
+.minaret::before{content:'';position:absolute;top:-25px;left:50%;transform:translateX(-50%);width:30px;height:25px;background:linear-gradient(90deg,#8B6F47,#C9A961,#8B6F47);border-radius:50% 50% 20% 20%;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+.minaret::after{content:'';position:absolute;top:-35px;left:50%;transform:translateX(-50%);width:6px;height:15px;background:#C9A961}
+.minaret-top{position:absolute;top:-45px;left:50%;transform:translateX(-50%);width:10px;height:10px;background:radial-gradient(circle,#FFD700,#D4AF37);border-radius:50%;box-shadow:0 0 20px #D4AF37,0 0 40px #D4AF37,0 0 60px #FFA500;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 20px #D4AF37,0 0 40px #D4AF37;transform:translateX(-50%) scale(1)}50%{box-shadow:0 0 30px #FFD700,0 0 60px #FFD700,0 0 80px #FFA500;transform:translateX(-50%) scale(1.3)}}
+.light-beam{position:absolute;top:-45px;left:50%;transform:translateX(-50%);width:200px;height:200px;background:radial-gradient(circle,rgba(255,215,0,0.5) 0%,rgba(255,215,0,0.15) 30%,transparent 70%);border-radius:50%;animation:pulse 3s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{0%,100%{opacity:.7;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.4)}}
+.light-rays{position:absolute;top:-45px;left:50%;transform:translateX(-50%);width:250px;height:250px;pointer-events:none}
+.ray{position:absolute;top:50%;left:50%;width:2px;height:100px;background:linear-gradient(to top,rgba(255,215,0,0.7),transparent);transform-origin:bottom center;animation:rayRotate 10s linear infinite}
+@keyframes rayRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.welcome-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:#D4AF37;text-shadow:0 0 20px rgba(212,175,55,0.5),2px 2px 4px rgba(0,0,0,0.5);margin-bottom:5px;letter-spacing:4px;animation:titleGlow 2s ease-in-out infinite alternate}
+@keyframes titleGlow{from{text-shadow:0 0 20px rgba(212,175,55,0.5),2px 2px 4px rgba(0,0,0,0.5)}to{text-shadow:0 0 30px rgba(255,215,0,0.8),0 0 40px rgba(212,175,55,0.4),2px 2px 4px rgba(0,0,0,0.5)}}
+.welcome-subtitle{font-family:'Amiri',serif;font-size:16px;color:#E8D5A8;margin-bottom:10px;font-style:italic}
+.welcome-desc{color:#C9A961;font-size:14px;margin-bottom:15px;max-width:300px;line-height:1.5}
+.start-btn{background:linear-gradient(135deg,#722F37 0%,#8B3A42 50%,#722F37 100%);color:#FFFFFF;border:3px solid #FFD700;padding:18px 50px;font-size:22px;font-weight:900;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;box-shadow:0 10px 40px rgba(212,175,55,0.6),0 0 60px rgba(212,175,55,0.4),inset 0 1px 0 rgba(255,255,255,0.3);transition:all .3s;position:relative;overflow:hidden;margin-top:10px;letter-spacing:2px;z-index:10;animation:startBtnPulse 2s infinite alternate}
+.start-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,215,0,0.5),transparent);transition:left .6s}
+.start-btn:hover::before{left:100%}
+.start-btn:hover{transform:translateY(-5px) scale(1.08);box-shadow:0 15px 50px rgba(212,175,55,0.8),0 0 80px rgba(255,215,0,0.6);border-color:#FFF}
+.start-btn:active{transform:translateY(-2px) scale(1.02)}
+@keyframes startBtnPulse{0%{transform:scale(1);box-shadow:0 10px 40px rgba(212,175,55,0.6),0 0 60px rgba(212,175,55,0.4)}100%{transform:scale(1.05);box-shadow:0 15px 50px rgba(212,175,55,0.9),0 0 90px rgba(255,215,0,0.7)}}
+.page-header{text-align:center;padding:25px 15px 20px;border-bottom:2px solid rgba(212,175,55,0.3);margin-bottom:20px;background:linear-gradient(180deg,rgba(250,240,230,0.5),transparent)}
+.page-header h1{font-family:'Playfair Display',serif;color:#722F37;font-size:26px;margin-bottom:8px}
+.page-header .ornament{color:#D4AF37;font-size:18px;letter-spacing:10px}
+.category-card{background:linear-gradient(135deg,#FFFFFF 0%,#FAF0E6 100%);border:2px solid #D4AF37;border-radius:15px;padding:22px 18px;margin:12px 15px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 5px 15px rgba(114,47,55,0.12);transition:all .3s}
+.category-card::before{content:'';position:absolute;top:0;right:0;width:5px;height:100%;background:linear-gradient(180deg,#D4AF37,#722F37)}
+.category-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(114,47,55,0.22);border-color:#722F37}
+.category-icon{display:inline-block;font-size:28px;margin-left:12px;vertical-align:middle}
+.category-name{display:inline-block;vertical-align:middle;font-size:17px;font-weight:700;color:#3a2418;font-family:'Amiri',serif}
+.category-arrow{float:left;color:#D4AF37;font-size:22px;margin-top:6px}
+.category-count{display:block;font-size:12px;color:#8B6F47;margin-top:5px;font-family:'Tajawal',sans-serif}
+.progress-container{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#722F37 0%,#8B3A42 100%);padding:10px 15px;box-shadow:0 3px 10px rgba(0,0,0,0.2);border-bottom:2px solid #D4AF37}
+.progress-bar-bg{background:rgba(0,0,0,0.3);border-radius:10px;height:8px;overflow:hidden;margin-top:8px}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#D4AF37,#FFD700);border-radius:10px;transition:width .5s ease;width:0%}
+.progress-text{color:#D4AF37;font-size:13px;text-align:center;font-weight:700}
+.quiz-title{font-family:'Amiri',serif;font-size:17px;text-align:center;color:#D4AF37;margin-bottom:5px}
+.stats-bar{display:flex;justify-content:space-around;background:rgba(0,0,0,0.2);border-radius:10px;padding:8px 5px;font-size:13px;margin-top:8px}
+.stat{text-align:center;flex:1}
+.stat-label{font-size:11px;opacity:.8;display:block}
+.stat-value{font-size:16px;font-weight:700;color:#D4AF37;display:block;margin-top:2px}
+.question-card{background:#FFFFFF;border-right:5px solid #D4AF37;border-radius:12px;padding:18px 15px;margin:15px;box-shadow:0 3px 10px rgba(114,47,55,0.1);position:relative;transition:all .3s}
+.question-card.answered-correct{border-right-color:#2E7D32;background:linear-gradient(135deg,#FFFFFF 0%,#F1F8E9 100%)}
+.question-card.answered-wrong{border-right-color:#C62828;background:linear-gradient(135deg,#FFFFFF 0%,#FFEBEE 100%)}
+.q-number{display:inline-block;background:linear-gradient(135deg,#D4AF37,#B8941F);color:#3a2418;width:30px;height:30px;border-radius:50%;text-align:center;line-height:30px;font-weight:700;font-size:14px;margin-left:10px;flex-shrink:0}
+.q-text{display:inline;font-size:15px;font-weight:700;color:#3a2418;line-height:1.7}
+.options-list{list-style:none;margin-top:12px}
+.option{background:#FAF0E6;border:2px solid #E8D5B7;border-radius:10px;padding:12px 15px;margin-bottom:8px;cursor:pointer;font-size:14px;color:#3a2418;transition:all .2s;position:relative}
+.option:hover{background:#F5E6D3;border-color:#D4AF37}
+.option.correct{background:linear-gradient(135deg,#C8E6C9,#A5D6A7);border-color:#2E7D32;color:#1B5E20;font-weight:700}
+.option.wrong{background:linear-gradient(135deg,#FFCDD2,#EF9A9A);border-color:#C62828;color:#B71C1C}
+.option.disabled{pointer-events:none;opacity:.85}
+@keyframes shake{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-5px)}20%,40%,60%,80%{transform:translateX(5px)}}
+.shake{animation:shake .5s}
+.celebration-3d{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:500;overflow:hidden;perspective:1000px}
+.celeb-item{position:absolute;font-size:30px;opacity:0;transform-style:preserve-3d;will-change:transform,opacity}
+@keyframes explodeUp{0%{transform:translateY(100vh) translateZ(-100px) rotate(0deg) scale(0.2);opacity:0}10%{opacity:1;transform:translateY(80vh) translateZ(0) rotate(45deg) scale(1)}50%{opacity:1;transform:translateY(40vh) translateZ(50px) rotate(180deg) scale(1.1)}100%{transform:translateY(-150px) translateZ(150px) rotate(360deg) scale(0.6);opacity:0}}
+@keyframes flowSide{0%{transform:translateX(-100px) translateY(100vh) rotate(0deg) scale(0.3);opacity:0}15%{opacity:0.9;transform:translateX(0) translateY(70vh) rotate(90deg) scale(1)}50%{opacity:1;transform:translateX(30px) translateY(40vh) rotate(200deg) scale(1.05)}100%{transform:translateX(-20px) translateY(-100px) rotate(400deg) scale(0.5);opacity:0}}
+@keyframes floatGentle{0%{transform:translateY(110vh) translateX(0) rotate(0deg) scale(0.4);opacity:0}20%{opacity:0.85;transform:translateY(80vh) translateX(20px) rotate(60deg) scale(1)}50%{opacity:1;transform:translateY(50vh) translateX(-15px) rotate(180deg) scale(1.1)}80%{opacity:0.7;transform:translateY(20vh) translateX(25px) rotate(300deg) scale(0.9)}100%{transform:translateY(-80px) translateX(0) rotate(360deg) scale(0.4);opacity:0}}
+.results-btn{display:block;margin:30px auto;background:linear-gradient(135deg,#D4AF37 0%,#B8941F 100%);color:#3a2418;border:none;padding:18px 40px;font-size:18px;font-weight:700;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;box-shadow:0 5px 20px rgba(212,175,55,0.4);transition:all .3s}
+.results-btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(212,175,55,0.6)}
+.back-btn{position:fixed;bottom:20px;right:20px;background:linear-gradient(135deg,#722F37,#8B3A42);color:#D4AF37;border:2px solid #D4AF37;width:55px;height:55px;border-radius:50%;font-size:24px;cursor:pointer;z-index:200;box-shadow:0 5px 15px rgba(0,0,0,0.3);transition:all .3s;display:flex;align-items:center;justify-content:center}
+.back-btn:hover{transform:scale(1.1)}
+#resultsPage{padding:30px 20px 80px;text-align:center}
+.results-circle{width:200px;height:200px;margin:30px auto;border-radius:50%;background:conic-gradient(#D4AF37 var(--p,0%),#E8D5B7 0%);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 10px 30px rgba(114,47,55,0.2)}
+.results-circle::before{content:'';position:absolute;width:170px;height:170px;border-radius:50%;background:#FAF0E6}
+.results-score{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:#722F37}
+.results-message{font-family:'Amiri',serif;font-size:20px;color:#3a2418;margin:20px 0;line-height:1.8;padding:0 10px}
+.results-details{background:#FFFFFF;border-radius:15px;padding:20px;margin:20px 0;border:2px solid #D4AF37}
+.detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #E8D5B7;font-size:16px}
+.detail-row:last-child{border-bottom:none}
+.detail-label{color:#722F37;font-weight:700}
+.detail-value{color:#3a2418;font-weight:700}
+.signature{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#722F37,#8B3A42);color:#D4AF37;text-align:center;padding:12px;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;border-top:2px solid #D4AF37;z-index:150;letter-spacing:2px;box-shadow:0 -3px 10px rgba(0,0,0,0.2)}
+.empty-section{background:linear-gradient(135deg,#FAF0E6,#F5E6D3);border:2px dashed #D4AF37;border-radius:15px;padding:30px 20px;margin:12px 15px;text-align:center;color:#8B6F47;font-family:'Amiri',serif;font-size:16px}
+.empty-section .empty-icon{font-size:40px;display:block;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="gold-particles" id="goldParticles"></div>
+<a href="https://t.me/Facult3y" target="_blank" class="telegram-link">
+<svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.121.099.154.232.17.325.015.093.034.305.019.471z"/></svg>
+اضغط هنا للانضمام لجروبنا ✨
+</a>
+
+<div id="welcomePage" class="page active">
+<div class="stars-bg" id="starsBg"></div>
+<div class="minaret-container">
+<div class="light-rays" id="lightRays"></div>
+<div class="light-beam"></div>
+<div class="minaret"><div class="minaret-top"></div></div>
+</div>
+<div class="welcome-title">LUMINARA</div>
+<div class="welcome-subtitle">✦✦ 🌸 بنك الأسئلة محاضرات ممارسه (370 سؤال) 🌸 ✦✦</div>
+<div class="welcome-desc">  <br></div>
+<button class="start-btn" onclick="startJourney()">✦ ابدأ الرحلة ✦</button>
+<div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<div id="categoriesPage" class="page">
+<div class="page-header"><h1>📚 اختر القسم</h1><div class="ornament">✦ ❖ ✦</div></div>
+<div id="mainCategories"></div>
+<button class="back-btn" onclick="goBack()">↩</button>
+<div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<div id="subCategoriesPage" class="page">
+<div class="page-header"><h1 id="subPageTitle">الأقسام</h1><div class="ornament">✦ ❖ ✦</div></div>
+<div id="subCategoriesContainer"></div>
+<button class="back-btn" onclick="goBack()">↩</button>
+<div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<div id="quizPage" class="page">
+<div class="progress-container">
+<div class="quiz-title" id="quizTitle">المحاضرة</div>
+<div class="progress-text" id="progressText">0 / 0 — 0%</div>
+<div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+<div class="stats-bar">
+<div class="stat"><span class="stat-label">المتبقية</span><span class="stat-value" id="statRemaining">0</span></div>
+<div class="stat"><span class="stat-label">✓ الصح</span><span class="stat-value" id="statCorrect">0</span></div>
+<div class="stat"><span class="stat-label">✗ الخطأ</span><span class="stat-value" id="statWrong">0</span></div>
+</div>
+</div>
+<div id="questionsContainer"></div>
+<button class="results-btn" id="resultsBtn" style="display:none" onclick="showResults()">✦ اضغط لرؤية النتائج ✦</button>
+<button class="back-btn" onclick="goBack()">↩</button>
+<div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<div id="resultsPage" class="page">
+<div class="page-header"><h1>🏆 النتائج</h1><div class="ornament">✦ ❖ ✦</div></div>
+<div class="results-circle" id="resultsCircle"><div class="results-score" id="resultsScore">0%</div></div>
+<div class="results-message" id="resultsMessage"></div>
+<div class="results-details">
+<div class="detail-row"><span class="detail-label">إجمالي الأسئلة</span><span class="detail-value" id="resTotal">0</span></div>
+<div class="detail-row"><span class="detail-label">الإجابات الصحيحة</span><span class="detail-value" id="resCorrect">0</span></div>
+<div class="detail-row"><span class="detail-label">الإجابات الخاطئة</span><span class="detail-value" id="resWrong">0</span></div>
+<div class="detail-row"><span class="detail-label">النسبة المئوية</span><span class="detail-value" id="resPercent">0%</span></div>
+</div>
+<button class="results-btn" onclick="goBack()" style="background:linear-gradient(135deg,#722F37,#8B3A42);color:#D4AF37;border:2px solid #D4AF37">↩ العودة للأقسام</button>
+<div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<div class="celebration-3d" id="celebration3d"></div>
+
+<script>
+const questionData = {
+ebp_1_50:[
+{q:"Which combination best describes evidence-based nursing?",o:["Clinical experience and routine alone","Personal beliefs and past practices","Clinical expertise and current research","Research findings and tradition alone"],a:2},
+{q:"A nurse questions a routine practice. Which EBP step does this reflect?",o:["Evaluate patient outcomes","Disseminate the outcomes","Cultivate a spirit of inquiry","Integrate the evidence"],a:2},
+{q:"Which action helps foster evidence-based practice in nursing?",o:["Provide access to EBP mentors","Reduce support from nursing leaders","Discourage questions about routines","Limit educational opportunities"],a:0},
+{q:"EBP competencies should be included in the nursing mission or standards.",o:["True","False"],a:0},
+{q:"What does the letter P represent in a PICOT question?",o:["Practice guideline","Patient population","Patient preference","Provider expertise"],a:1},
+{q:"Which PICOT component identifies the treatment being considered?",o:["Outcome","Intervention","Comparison group","Time frame"],a:1},
+{q:"What is the main benefit of using the PICOT format?",o:["Automatic approval of the treatment","Immediate evaluation of patient outcomes","A focused, efficient evidence search","A longer search of unrelated studies"],a:2},
+{q:"In PICOT, the letter O represents the time frame.",o:["True","False"],a:1},
+{q:"What should guide the initial search for relevant evidence?",o:["The final results of the pilot study","The personal opinion of the researcher","The date of the journal publication","Keywords from the PICOT question"],a:3},
+{q:"Which source represents Level I evidence?",o:["A single randomized controlled trial","A well-designed cohort study","Meta-analysis of randomized trials","A review of descriptive studies"],a:2},
+{q:"Which type of evidence is classified as Level II?",o:["Well-designed randomized trials","Systematic reviews of qualitative studies","Case-control or cohort studies","Nonrandomized controlled trials"],a:0},
+{q:"A well-designed controlled trial without randomization is classified as which level?",o:["Level V","Level II","Level IV","Level III"],a:3},
+{q:"Which type of research provides Level IV evidence?",o:["Cohort studies","Expert opinions","Randomized trials","Qualitative reviews"],a:0},
+{q:"Expert opinions represent the strongest level of evidence.",o:["True","False"],a:1},
+{q:"A systematic review of descriptive studies provides which level of evidence?",o:["Level VI","Level V","Level IV","Level II"],a:1},
+{q:"A single qualitative study is classified as which level of evidence?",o:["Level VII","Level III","Level VI","Level V"],a:2},
+{q:"Which feature distinguishes a meta-analysis from a general systematic review?",o:["Identification of research questions","Statistical synthesis of results","Assessment of relevant research","Selection of studies on a topic"],a:1},
+{q:"Where is decision support located in the evidence pyramid?",o:["In the middle","Outside the framework","At the bottom","At the top"],a:3},
+{q:"Original studies form the foundation of the evidence pyramid.",o:["True","False"],a:0},
+{q:"Which resource is found in the middle of the evidence pyramid?",o:["Practice guidelines","Decision support in medical records","Original research studies","Individual cohort study reports"],a:0},
+{q:"What is assessed by asking whether study results are close to the truth?",o:["Applicability","Reliability","Feasibility","Validity"],a:3},
+{q:"Which critical appraisal question focuses on applicability?",o:["Were the study methods appropriate?","Could similar results be reproduced?","Will the findings apply to patients?","How large was the treatment effect?"],a:2},
+{q:"Critical appraisal requires assessing whether evidence applies to the patient population.",o:["True","False"],a:0},
+{q:"In an intervention study, which finding supports reliability?",o:["The study subjects prefer the treatment.","The potential benefits outweigh harm.","The treatment is feasible in practice.","Similar results can be reproduced."],a:3},
+{q:"How is reliability assessed in qualitative research according to the material?",o:["Whether the study achieved its purpose","Whether the study used random allocation","Whether the study used statistical pooling","Whether the study calculated effect size"],a:0},
+{q:"Which condition supports the applicability of a study to clinical practice?",o:["The subjects differ greatly from patients.","The treatment is not feasible in practice.","Patients do not desire the treatment.","Benefits outweigh potential harm."],a:3},
+{q:"What is the purpose of creating an evidence synthesis?",o:["To establish organizational priorities","To obtain consent from participants","To identify a patient's time frame","To compare findings across studies"],a:3},
+{q:"Evidence should be integrated without considering patient preferences.",o:["True","False"],a:1},
+{q:"After evidence appraisal, what should be combined with the evidence?",o:["Provider expertise and patient preferences","Organizational priorities and pilot results","Expert opinions and routine hospital rules","Research costs and journal publication dates"],a:0},
+{q:"What should be assessed during the evaluation of outcomes?",o:["Treatment effectiveness in clinical practice","The order of evidence pyramid resources","The number of words in the PICOT question","The researcher's choice of publication journal"],a:0},
+{q:"Which step follows evaluation of outcomes in the EBP process?",o:["Critically appraise evidence","Disseminate outcomes","Formulate a clinical question","Collect relevant evidence"],a:1},
+{q:"Which activity is an example of disseminating EBP outcomes?",o:["Selecting keywords for a search","Presenting results at a conference","Integrating evidence into clinical decisions","Comparing study validity and reliability"],a:1},
+{q:"Which research approach focuses on meanings rather than numerical measurement?",o:["Randomized controlled trials","Qualitative research","Statistical meta-analysis","Quantitative measurement"],a:1},
+{q:"Which organization established five basic rights for patient protection in the material?",o:["Evidence-based practice mentors","Clinical decision support teams","American Nurses Association (ANA)","Institutional Review Boards (IRB)"],a:2},
+{q:"A researcher removes patient identifiers. Which right is most directly protected?",o:["Protection from discomfort and harm","Anonymity and confidentiality","Privacy and dignity","Fair treatment"],a:1},
+{q:"Which patient right directly relates to freedom to make personal decisions?",o:["Fair treatment","Self-determination","Privacy and dignity","Protection from discomfort and harm"],a:1},
+{q:"The five basic patient protection rights include the right to fair treatment.",o:["True","False"],a:0},
+{q:"When should informed consent be obtained?",o:["After the procedure, before explaining risks","After the procedure, after explaining risks","Before the procedure, after explaining risks","Before the procedure, without explaining risks"],a:2},
+{q:"What does informed consent enable patients to do?",o:["Determine the level of research evidence","Evaluate the reliability of a research article","Approve the ethical standards of a study","Accept or reject medical interventions"],a:3},
+{q:"What is the main role of Institutional Review Boards (IRBs)?",o:["Review projects for ethical compliance","Choose interventions for every patient","Rank studies by strength of evidence","Publish the outcomes of clinical changes"],a:0},
+{q:"Informed consent may be obtained for the first time after the procedure.",o:["True","False"],a:1},
+{q:"Which factor can hinder nursing students' use of evidence-based practice?",o:["Support for questioning existing practice","Access to experienced EBP mentors","Difficulty critiquing research articles","Availability of educational resources"],a:2},
+{q:"What is the primary aim of the Iowa Model?",o:["Promote quality of care","Define patient protection rights","Classify levels of evidence","Develop statistical research methods"],a:0},
+{q:"Which areas of decision-making are included in the Iowa Model?",o:["Clinical and administrative practices","Administrative practices and statistical tests","Clinical practices and publication methods","Research publication and literature searches"],a:0},
+{q:"Which component begins the Iowa Model process listed in the material?",o:["Pilot a practice change","Evaluate the pilot","Form a team","Identify triggers"],a:3},
+{q:"The Iowa Model is based on problem-solving steps that are part of the scientific process.",o:["True","False"],a:0},
+{q:"Which Iowa Model component comes immediately before piloting a practice change?",o:["Identifying triggers","Forming a team","Evaluating the pilot","Sharing the final results"],a:1},
+{q:"What follows piloting a practice change in the Iowa Model?",o:["Setting organizational priorities","Forming a team","Evaluating the pilot","Identifying triggers"],a:2},
+{q:"The Iowa Model excludes administrative practices from nursing decision-making.",o:["True","False"],a:1},
+{q:"What is the final listed component of the Iowa Model?",o:["Pilot a practice change","Set priorities and form a team","Identify triggers and clinical applications","Evaluate change and share results"],a:3}
+],
+res_51_90:[
+{q:"What best describes the research process?",o:["A systematic inquiry into a problem","A review without a defined purpose","A sequence based on personal opinions","A collection of unrelated findings"],a:0},
+{q:"What common goal is shared by different research studies?",o:["Producing the same conclusions","Improving understanding of a problem","Using identical research methods","Studying the same setting and time"],a:1},
+{q:"How does peer review improve research quality?",o:["By identifying and correcting errors","By developing the research hypothesis","By selecting data collection methods","By determining the sample size"],a:0},
+{q:"Which benefit of research helps manage time and resources?",o:["Organization","Innovation","Peer review","Policy development"],a:0},
+{q:"Research should develop solutions based on assumptions rather than evidence.",o:["True","False"],a:1},
+{q:"Which activity particularly requires critical thinking in research?",o:["Listing the steps in the research plan","Evaluating evidence in data analysis","Selecting the location of the study","Recording the participants' names"],a:1},
+{q:"Applying research findings to develop new products illustrates:",o:["Hypothesis testing","Sample design","Innovation","Bias reduction"],a:2},
+{q:"Research findings that influence national decisions illustrate:",o:["Policy development","Literature review","Method reliability","Data collection"],a:0},
+{q:"Which step begins the research process?",o:["Developing a research hypothesis","Selecting data collection techniques","Formulating the research problem","Reviewing existing literature"],a:2},
+{q:"What is the main purpose of a literature review?",o:["To summarize the final study findings","To understand what is already known","To compare newly collected data","To determine the number of participants"],a:1},
+{q:"Which feature is essential when developing a hypothesis?",o:["A testable prediction","A summary of the final results","A detailed sampling plan","A list of data collection methods"],a:0},
+{q:"Research design includes selecting methods and data collection techniques.",o:["True","False"],a:0},
+{q:"A researcher determines the number of participants. Which step is this?",o:["Project execution","Hypothesis testing","Research design","Sample design"],a:3},
+{q:"Which activity is an example of data collection?",o:["Recommending future research","Testing a hypothesis","Conducting interviews","Interpreting study findings"],a:2},
+{q:"Implementing the planned study is known as:",o:["Generalization of findings","Execution of the project","Development of the hypothesis","Formulation of the problem"],a:1},
+{q:"Which step uses statistical or qualitative techniques on collected data?",o:["Research design","Data analysis","Sample design","Literature review"],a:1},
+{q:"When does a researcher determine whether the hypothesis is supported?",o:["During sample design","During problem formulation","During literature review","During hypothesis testing"],a:3},
+{q:"Connecting findings to the broader research problem is part of:",o:["Data collection and project execution","Problem definition and literature review","Generalizations and interpretation","Research design and sample selection"],a:2},
+{q:"The final research step may include suggestions for future studies.",o:["True","False"],a:0},
+{q:"In the surgical ward example, what is the intervention?",o:["Standard care","Patient fall rates","Six months of observation","Bed alarms"],a:3},
+{q:"In the bed alarm study, what serves as the comparison?",o:["Patient falls","Standard care","Hospital-wide implementation","Bed alarms"],a:1},
+{q:"Which outcome is measured in the surgical ward study?",o:["Duration of the literature review","Number of bed alarms installed","Number of hospital wards included","Incidence of patient falls"],a:3},
+{q:"Which research design is used in the bed alarm example?",o:["Observational data collection","Literature review","Quasi-experimental","Interview-based survey"],a:2},
+{q:"What represents data analysis in the patient falls example?",o:["Presenting the study results","Identifying the high fall rate","Comparing incidence rates","Recording falls for six months"],a:2},
+{q:"A focused and well-defined research question demonstrates:",o:["Timeliness","Reliability","Transparency","Specificity"],a:3},
+{q:"A research question that cannot be answered within available resources lacks:",o:["Feasibility","Relevance","Specificity","Clarity of presentation"],a:0},
+{q:"Reliability means that a method measures what it intends to measure.",o:["True","False"],a:1},
+{q:"A method produces consistent results. Which criterion does this demonstrate?",o:["Validity","Accessibility","Reliability","Relevance"],a:2},
+{q:"Which criterion requires a method to measure what it is intended to measure?",o:["Transparency","Objectivity","Feasibility","Validity"],a:3},
+{q:"Protecting the privacy and well-being of participants is an example of:",o:["Appropriate analysis","Ethical considerations","Clear communication","Source reliability"],a:1},
+{q:"Why should research steps, data and decisions be documented?",o:["To replace hypothesis testing","To reduce the required sample size","To support reproducibility","To avoid reviewing previous studies"],a:2},
+{q:"Using trustworthy and reputable sources reflects which source criterion?",o:["Accessibility","Timeliness","Reliability","Specificity"],a:2},
+{q:"Which source criterion is especially important in fast-paced fields?",o:["Validity","Feasibility","Bias reduction","Timeliness"],a:3},
+{q:"Minimizing personal prejudices is a key aspect of:",o:["Sample design","Objectivity","Clear communication","Innovation"],a:1},
+{q:"Transparency requires research to be conducted and reported openly.",o:["True","False"],a:0},
+{q:"How should a researcher select a data analysis method?",o:["According to the data collected","According to personal expectations","According to the preferred conclusion","According to the length of the report"],a:0},
+{q:"Careful analysis to avoid errors primarily demonstrates:",o:["Source timeliness","Accuracy","Accessibility","Question specificity"],a:1},
+{q:"A meaningful interpretation of findings should be linked to:",o:["The research question","The researcher's preferences","The length of the questionnaire","The number of references alone"],a:0},
+{q:"Presenting findings clearly and concisely demonstrates:",o:["Validity","Feasibility","Timeliness","Clarity"],a:3},
+{q:"Making a research report understandable to its target readership promotes:",o:["Accessibility","Hypothesis testing","Method reliability","Sample design"],a:0}
+],
+qq_91_120:[
+{q:"What is the primary purpose of quantitative research?",o:["To interpret cultural behavior","To explore lived experiences","To quantify a problem","To describe personal meanings"],a:2},
+{q:"Which factor determines sample quality in quantitative research?",o:["Researcher involvement","Cultural specificity","Data saturation","Representativeness"],a:3},
+{q:"Qualitative research is primarily exploratory in nature.",o:["True","False"],a:0},
+{q:"Which of the following is an experimental research design?",o:["Descriptive research","Solomon four-group","Time series design","Correlational research"],a:1},
+{q:"A study examining the relationship between height and weight is:",o:["Correlational research","Experimental research","Phenomenological research","Ethnographic research"],a:0},
+{q:"Which research tradition focuses on the meaning of lived experiences?",o:["Phenomenology","Ethology","Ethnography","Grounded theory"],a:0},
+{q:"Quantitative researchers usually change the design after data collection begins.",o:["True","False"],a:1},
+{q:"Which principle guides sample size decisions in qualitative research?",o:["Sample representativeness","Data saturation","Consistency of research settings","Control of extraneous variables"],a:1},
+{q:"Which of the following is classified as a quasi-experimental design?",o:["Descriptive research","Solomon four-group design","Time series design","Posttest-only design"],a:2},
+{q:"A nurse studies the traditions and culture of a tribe. Which tradition fits?",o:["Ethology","Ethnography","Grounded theory","Phenomenology"],a:1},
+{q:"Which data collection approach is typical of qualitative research?",o:["Fixed before the study begins","Unstructured or semi-structured","Identical across all studies","Highly structured only"],a:1},
+{q:"Qualitative studies are typically conducted with small samples.",o:["True","False"],a:0},
+{q:"Which research tradition studies social processes and social structures?",o:["Ethology","Ethnography","Phenomenology","Grounded theory"],a:3},
+{q:"A study measures blood pressure before, during and after a procedure. It is:",o:["Phenomenological research","Qualitative research","Ethnographic research","Quantitative research"],a:3},
+{q:"A study collecting data at a single point in time is described as:",o:["Cross-sectional","Longitudinal","Quasi-experimental","Experimental"],a:0},
+{q:"Qualitative research usually produces predictive rather than descriptive results.",o:["True","False"],a:1},
+{q:"What is the role of the researcher in an experimental study?",o:["Exploring the meaning of experiences","Interpreting cultural behavior","Introducing an intervention","Observing without intervention"],a:2},
+{q:"Which research setting is most typical of qualitative research?",o:["Naturalistic settings","Settings with manipulated variables","Identical settings for all participants","Strictly controlled settings"],a:0},
+{q:"Which tradition studies behavior over time in its natural context?",o:["Phenomenology","Ethnography","Ethology","Grounded theory"],a:2},
+{q:"Which data collection method is commonly used in qualitative research?",o:["Pretest-posttest measurements","Focus groups","Posttest-only measurements","Structured numerical measurement"],a:1},
+{q:"Qualitative researchers must finalize all data collection decisions before fieldwork.",o:["True","False"],a:1},
+{q:"Which design involves collecting data at multiple points over time?",o:["Descriptive cross-sectional","Cross-sectional","Posttest-only","Longitudinal"],a:3},
+{q:"What is a typical feature of quantitative research design?",o:["Unstructured data collection","Emphasis on local perspectives","Flexible changes during fieldwork","Control of extraneous variables"],a:3},
+{q:"Which discipline is associated with ethnography?",o:["Psychology","Philosophy","Anthropology","Sociology"],a:2},
+{q:"Why is ongoing data analysis important in qualitative research?",o:["To maintain a fixed research design","To guide subsequent strategies","To introduce experimental variables","To eliminate the need for fieldwork"],a:1},
+{q:"Qualitative research may combine different data collection strategies.",o:["True","False"],a:0},
+{q:"Why are comparisons developed in most quantitative studies?",o:["To provide a context for interpreting results","To determine the meaning of lived experiences","To explore individual views without comparison","To describe the culture of a local population"],a:0},
+{q:"Which question is most suitable for qualitative research?",o:["How does blood pressure change during a procedure?","How are height and weight related?","What does health mean to migrant farm workers?","Which pain medication reduces sleep medication use?"],a:2},
+{q:"Which feature is characteristic of a qualitative study design?",o:["It evolves during the project","It relies mainly on group comparisons","It remains fixed throughout the study","It requires manipulation of variables"],a:0},
+{q:"Which approach aims to understand a problem from the local population's perspective?",o:["Experimental research","Correlational research","Quantitative research","Qualitative research"],a:3}
+],
+design_121_180:[
+{q:"What is the main purpose of a cohort study?",o:["Combine results of several studies","Describe a new treatment protocol","Compare diagnostic test results","Estimate outcome risk or rate"],a:3},
+{q:"Which characteristic defines a cohort at the start of a study?",o:["Treatment response","Outcome severity","Exposure status","Recall of symptoms"],a:2},
+{q:"A cohort is initially selected from people who are free of the outcome of interest.",o:["True","False"],a:0},
+{q:"Which study design follows exposed and unexposed groups over time?",o:["Case series","Systematic review","Case-control study","Cohort study"],a:3},
+{q:"The exposed and unexposed groups in a cohort should come from which population?",o:["Two unrelated populations","Only patients with the outcome","The same source population","Only hospitalized patients"],a:2},
+{q:"In a study of cholesterol and coronary artery disease, what is the independent variable?",o:["Development of cardiac events","High blood cholesterol","Incidence of heart disease","Coronary artery disease"],a:1},
+{q:"Which design groups people by exposure and follows them into the future?",o:["Retrospective case-control study","Systematic literature review","Descriptive case series","Prospective cohort study"],a:3},
+{q:"Why are cohort studies less vulnerable to certain biases?",o:["Cases are selected after diagnosis","Exposure is recalled after disease","Exposure is assessed before outcomes","Outcomes are known at enrollment"],a:2},
+{q:"Cohort studies are particularly efficient for studying rare outcomes.",o:["True","False"],a:1},
+{q:"Which problem can introduce bias during a cohort study?",o:["Loss to follow-up","Predefined outcome criteria","A common source population","Regular assessment intervals"],a:0},
+{q:"In a cohort study of diabetes and new cardiac events, who should be excluded at baseline?",o:["Patients with cardiac events","Patients without cardiac events","Patients diagnosed with diabetes","Patients eligible for follow-up"],a:0},
+{q:"Which is a disadvantage of cohort studies?",o:["Assessment before disease onset","Estimation of outcome incidence","Long follow-up and high cost","Better exposure information"],a:2},
+{q:"Which feature determines the initial groups in a case-control study?",o:["Duration of the follow-up period","Type of treatment assigned","Presence or absence of disease","Current exposure status alone"],a:2},
+{q:"Which group represents controls in a study of smoking and lung cancer?",o:["People diagnosed with lung cancer","People without lung cancer","Patients receiving cancer treatment","Smokers with lung cancer"],a:1},
+{q:"Case-control studies attempt to change the natural course of the disease.",o:["True","False"],a:1},
+{q:"In case-control studies, when is exposure to the risk factor investigated?",o:["After a planned treatment trial","During a future intervention","Retrospectively","Only before enrollment"],a:2},
+{q:"An odds ratio of 1 indicates which relationship?",o:["A protective association","No association","A negative association","An increased risk"],a:1},
+{q:"Which odds ratio suggests a protective exposure in the notes?",o:["2.0","1.0","1.5","0.6"],a:3},
+{q:"Which design is especially useful for studying rare diseases?",o:["Meta-analysis","Clinical case series","Prospective cohort study","Case-control study"],a:3},
+{q:"Why can a case-control study require less time than a cohort study?",o:["New outcomes must be observed","All cases are followed for years","The disease has already occurred","Exposure is assigned at baseline"],a:2},
+{q:"Controls in a lung cancer case-control study must be free of all diseases.",o:["True","False"],a:1},
+{q:"Which bias is associated with differences in memory of past exposures?",o:["Bias from changing exposure","Loss to follow-up bias","Recall bias","Bias from incomplete follow-up"],a:2},
+{q:"Which is an advantage of case-control studies?",o:["Studying multiple risk factors","Directly measuring new incidence","Avoiding all selection problems","Assigning experimental treatments"],a:0},
+{q:"Which is a limitation of case-control studies?",o:["Need for prolonged follow-up","Difficulty finding suitable controls","Requirement for new disease events","Inability to study rare diseases"],a:1},
+{q:"A systematic review is best classified as which type of study?",o:["Prospective cohort study","Primary observational study","Primary experimental study","Secondary study"],a:3},
+{q:"What are the individual investigations included in a systematic review called?",o:["Primary studies","Clinical protocols","Research questions","Secondary studies"],a:0},
+{q:"What is the first step in conducting a systematic review?",o:["Identify the research question","Select the journal for publication","Assess the quality of evidence","Extract data from selected studies"],a:0},
+{q:"Systematic reviews are useful for identifying gaps in current research.",o:["True","False"],a:0},
+{q:"Which step should occur before searching for studies in a systematic review?",o:["Evaluate the risk of bias","Define inclusion and exclusion criteria","Extract data from eligible studies","Present the findings of included studies"],a:1},
+{q:"How should studies be selected for inclusion in a systematic review?",o:["Using only the largest sample sizes","Using the most favorable findings","Using the date of publication alone","Using predefined eligibility criteria"],a:3},
+{q:"Which step assesses potential weaknesses in the included studies?",o:["Search the available literature","Evaluate the risk of bias","Identify the research question","Find a journal for publication"],a:1},
+{q:"Which is a reason for conducting a systematic review?",o:["Summarize existing evidence","Measure exposure prospectively","Recruit a new patient cohort","Assign patients to treatments"],a:0},
+{q:"A systematic review can consider unpublished studies and ongoing research.",o:["True","False"],a:0},
+{q:"Which advantage is associated with reviewing prior studies rather than creating a new study?",o:["Lower cost","More intervention expenses","Longer patient follow-up","Higher recruitment costs"],a:0},
+{q:"Which challenge may arise when conducting a systematic review?",o:["Inability to identify research gaps","Mandatory recruitment of patients","Difficulty combining studies","Inability to summarize evidence"],a:2},
+{q:"What should accompany the presentation of systematic review results?",o:["Assessment of evidence quality","Selection of a new control group","Assignment of new interventions","Recruitment of exposed subjects"],a:0},
+{q:"Which approach combines results into a single quantitative analysis?",o:["Case-control study","Prospective cohort study","Case series","Meta-analysis"],a:3},
+{q:"Which feature gives meta-analysis greater statistical power?",o:["Restricting analysis to one patient group","Replacing numerical outcomes with opinions","Reducing the total number of subjects","Combining data from several studies"],a:3},
+{q:"Meta-analysis focuses on the statistical outcome of an intervention or experimental condition.",o:["True","False"],a:0},
+{q:"According to the notes, which provides the highest level of evidence?",o:["A retrospective case-control study","Combined results of selected RCTs","A prospective cohort study","A single descriptive case series"],a:1},
+{q:"What is the first basic step in a meta-analysis?",o:["Specify a topic","Organize research records","Retrieve eligible studies","Calculate each effect size"],a:0},
+{q:"In meta-analysis, what is meant by sample criteria?",o:["Rules for assigning patient treatments","Rules for selecting eligible studies","Methods for diagnosing new cases","Intervals for monitoring participants"],a:1},
+{q:"What is a useful tool for organizing research records in meta-analysis?",o:["Patient treatment schedule","Computer database program","Clinical diagnostic checklist","Follow-up appointment register"],a:1},
+{q:"Which numerical index is derived for each study in meta-analysis?",o:["Follow-up interval","Number of exclusion rules","Effect size","Number of research questions"],a:2},
+{q:"All published studies necessarily provide adequate data for meta-analysis.",o:["True","False"],a:1},
+{q:"Which information belongs in a meta-analysis research record?",o:["Sample, intervention and study design","Journal title and patient appointments","Study topic and publication deadline","Treatment costs and admission dates"],a:0},
+{q:"Which is a disadvantage of meta-analysis?",o:["Reduced statistical power","Need for advanced statistical techniques","Inability to synthesize findings","Restriction to a single investigation"],a:1},
+{q:"Systematic reviews and meta-analyses help inform which activities?",o:["Scheduling of patient appointments","Allocation of individual treatments","Selection of hospital staff","Clinical decisions and policy"],a:3},
+{q:"Which design describes patients with a similar diagnosis or procedure?",o:["Meta-analysis","Case-control study","Case series","Systematic review"],a:2},
+{q:"A case series is classified as which type of research design?",o:["Statistical and quantitative","Observational and descriptive","Experimental and comparative","Retrospective and case-referent"],a:1},
+{q:"A case series can establish cause-and-effect relationships.",o:["True","False"],a:1},
+{q:"Which is a common use of case series involving novel treatments?",o:["Compare randomized treatment groups","Establish definitive treatment causation","Describe treatment outcomes","Calculate the population disease frequency"],a:2},
+{q:"How can findings from case series guide later research?",o:["Generate hypotheses for stronger studies","Establish the etiology of new diseases","Determine the frequency of disease","Replace all advanced clinical trials"],a:0},
+{q:"Which is a clinical purpose of case series?",o:["Estimating exposure odds ratios","Assigning randomized interventions","Calculating pooled effect sizes","Creating case definitions"],a:3},
+{q:"What is the general range of cases reported in a case series, according to the notes?",o:["5 to 10","60 to 90","100 to 150","20 to 50"],a:3},
+{q:"A case series may be useful when a randomized controlled trial is not possible.",o:["True","False"],a:0},
+{q:"Which feature of a case series limits direct comparison of outcomes?",o:["Description of treatment outcomes","Lack of a control group","Inclusion of clinical records","Use of similar diagnoses"],a:1},
+{q:"Which limitation relates to the information recorded in a case series?",o:["Data require advanced statistical pooling","Data must include a healthy control group","Data must come from several RCTs","Data collection may be incomplete"],a:3},
+{q:"Which is an advantage of case series in clinical practice?",o:["No interference with treatment decisions","Direct comparison with a control group","Definitive conclusions about disease etiology","Accurate measurement of disease frequency"],a:0},
+{q:"What cannot be assessed using a case series according to the notes?",o:["Disease frequency","Outcomes of novel treatments","Clinical case definitions","Predictive symptoms"],a:0}
+],
+rct_181_200:[
+{q:"Which study design assigns participants to treatment and control groups by chance?",o:["Evidence appraisal","Performance assessment","Clinical question formulation","Randomized controlled trial"],a:3},
+{q:"What is the main purpose of random allocation in an RCT?",o:["Reducing the risk of bias","Avoiding statistical analysis","Increasing the cost of trials","Selecting preferred treatments"],a:0},
+{q:"Random allocation takes patients' preferences into account when assigning treatment groups.",o:["True","False"],a:1},
+{q:"A researcher assigns patients to groups based on their treatment preferences. Which RCT principle is violated?",o:["Outcome assessment","Participant follow-up","Reference treatment","Random allocation"],a:3},
+{q:"Which group is exposed to the independent variable in an RCT?",o:["Reference group","Placebo group","Treatment group","Control group"],a:2},
+{q:"In a trial of active medication versus placebo, which is the dependent variable?",o:["Participant response","Group assignment","Inactive medication","Active medication"],a:0},
+{q:"Why is a control group included in a randomized controlled trial?",o:["To provide a comparison","To determine allocation by preference","To select preferred patients","To choose the intervention"],a:0},
+{q:"The experimental group is also known as the intervention group.",o:["True","False"],a:0},
+{q:"Which design is considered the gold standard for testing the effectiveness of a clinical intervention?",o:["PICO question formulation","Randomized controlled trial","Clinical performance assessment","Evidence resource selection"],a:1},
+{q:"Which of the following may be given to the control group instead of the new treatment?",o:["The independent variable level being tested","The new treatment under study","A reference treatment","The measured outcome"],a:2},
+{q:"Which is an advantage of randomized controlled trials?",o:["Absence of ethical limitations","Low cost of conducting trials","Reduced need for follow-up","Use of established statistical tools"],a:3},
+{q:"Which is a disadvantage of randomized controlled trials?",o:["High time and financial costs","Greater likelihood of blinding","Use of familiar statistical tools","Reduced population bias"],a:0},
+{q:"When would using a placebo raise an ethical concern?",o:["When results are compared","When necessary treatment is withheld","When participant responses are measured","When groups are assigned by chance"],a:1},
+{q:"Loss to follow-up is listed as an advantage of randomized controlled trials.",o:["True","False"],a:1},
+{q:"In the massage trial example, what is the intervention?",o:["Short-term pain relief","Nurse-administered massage","Chronic non-malignant pain","Reduction of anxiety"],a:1},
+{q:"In the RCT diagram, what happens after both groups are followed up?",o:["The treatment group is selected","The intervention is first identified","The groups are first assigned","Their results are compared"],a:3},
+{q:"Which feature makes a randomized controlled trial controlled?",o:["Follow-up of participants","A group used for reference","Allocation entirely by chance","Analysis of statistical results"],a:1},
+{q:"How many steps are included in the 5As model of EBP?",o:["Five","Three","Six","Four"],a:0},
+{q:"Good randomization can help avoid population bias.",o:["True","False"],a:0},
+{q:"Which is the first step in the EBP process?",o:["Ask","Appraise","Assess","Acquire"],a:0}
+],
+search_201_260:[
+{q:"Which sequence correctly represents the 5As model?",o:["Assess, Ask, Acquire, Apply, Appraise","Ask, Acquire, Appraise, Apply, Assess","Ask, Appraise, Acquire, Assess, Apply","Acquire, Ask, Apply, Appraise, Assess"],a:1},
+{q:"In the 5As model, evidence is appraised before it is applied to practice.",o:["True","False"],a:0},
+{q:"A nurse selects suitable resources and searches for the best evidence. Which step is this?",o:["Acquire","Assess","Appraise","Apply"],a:0},
+{q:"During which step is evidence examined for validity and applicability?",o:["Assess","Appraise","Ask","Apply"],a:1},
+{q:"What does validity of evidence refer to?",o:["Patient treatment preference","Evaluation of performance","Usefulness in clinical practice","Closeness to the truth"],a:3},
+{q:"What does applicability of evidence mean?",o:["Randomness of group allocation","Accuracy of group assignment","Usefulness in clinical practice","Closeness to the truth"],a:2},
+{q:"Which step integrates evidence with clinical expertise and patient preferences?",o:["Appraise","Acquire","Ask","Apply"],a:3},
+{q:"After applying evidence, a nurse evaluates her performance with the patient. Which step is this?",o:["Appraise","Assess","Ask","Acquire"],a:1},
+{q:"The Acquire step involves evaluating the effectiveness of clinical performance.",o:["True","False"],a:1},
+{q:"What usually initiates the EBP process?",o:["A completed evidence search","A statistical analysis","A final performance review","A patient encounter"],a:3},
+{q:"A well-built clinical question helps identify articles by providing which of the following?",o:["Group sizes and assignments","Key words and concepts","Follow-up times and results","Treatment costs and resources"],a:1},
+{q:"In PICO, which component includes the patient's age, gender and condition?",o:["Intervention or exposure","Population or problem","Comparison","Outcome"],a:1},
+{q:"PICO can be used to turn a vague clinical question into a focused question.",o:["True","False"],a:0},
+{q:"Which PICO component describes what the clinician wants to do with the patient?",o:["Comparison","Population","Outcome","Intervention"],a:3},
+{q:"In PICO, a placebo or a different drug used as an alternative represents which component?",o:["Intervention","Population","Comparison","Outcome"],a:2},
+{q:"Which PICO component specifies the expected improvement in a patient's condition?",o:["Outcome","Comparison","Intervention","Population"],a:0},
+{q:"In the focused cesarean section question, which is the population?",o:["Women having emergency cesarean section","Women receiving amoxicillin only","Women with postoperative endometritis","Women with uterine factor infertility"],a:0},
+{q:"In the focused cesarean section question, what is the intervention being investigated?",o:["Amoxicillin","Hysteroscopy","Endometrial biopsy","Co-amoxiclav"],a:3},
+{q:"The Outcome component of PICO describes the alternative to the intervention.",o:["True","False"],a:1},
+{q:"In the focused cesarean section question, which treatment is the comparison?",o:["Nurse-administered massage","Co-amoxiclav","Amoxicillin","Endometrial biopsy"],a:2},
+{q:"What is the outcome in the focused cesarean section question?",o:["Selection of an antibiotic dose","Choice of emergency cesarean section","Reduction of postoperative endometritis","Administration of co-amoxiclav"],a:2},
+{q:"A question about how a clinical illness or disability is treated belongs to which category?",o:["Prognosis","Etiology","Diagnosis","Therapy"],a:3},
+{q:"Which category of clinical questions addresses the causes or origin of a disease?",o:["Etiology","Diagnosis","Therapy","Prognosis"],a:0},
+{q:"A good diagnostic test should give negative results when the disease is absent.",o:["True","False"],a:0},
+{q:"In the etiology example, which factor is being investigated as a risk exposure?",o:["Acute myocardial infarction","Age from 30 to 50 years","High blood pressure","First year after hysterectomy"],a:2},
+{q:"Which category of clinical questions concerns determining the nature of a disease through evaluation?",o:["Therapy","Etiology","Diagnosis","Prognosis"],a:2},
+{q:"In the uterine factor infertility example, what is hysteroscopy compared with?",o:["Nurse-administered massage","Antibiotic prophylaxis","Endometrial biopsy","Co-amoxiclav"],a:2},
+{q:"Prognosis questions focus on how a clinical illness is treated rather than its predicted course.",o:["True","False"],a:1},
+{q:"Which category of clinical questions predicts the course of a diagnosed disease?",o:["Diagnosis","Prognosis","Etiology","Therapy"],a:1},
+{q:"In the prognosis example involving pregnant women, which outcome is being investigated?",o:["Acute myocardial infarction","Endometrial pathology","Intrauterine growth retardation","Postoperative endometritis"],a:2},
+{q:"Which three elements are integrated in evidence-based practice?",o:["Research evidence, expertise and patient values","Research evidence, databases and filters","Clinical expertise, keywords and journals","Patient values, abstracts and search operators"],a:0},
+{q:"What is the second step in the EBP process after asking a well-built question?",o:["Applying the clinical intervention","Formulating a new question","Finding the best evidence","Evaluating patient outcomes"],a:2},
+{q:"In PICO, what does the letter C represent?",o:["Clinical expertise","Clinical question","Comparison","Case control"],a:2},
+{q:"Which database mainly focuses on nursing and allied health literature?",o:["Cochrane Library","Google Scholar","CINAHL","PubMed/ MEDLINE"],a:2},
+{q:"Using vague keywords may lead to irrelevant search results.",o:["True","False"],a:0},
+{q:"Which search operator should be used to combine alternative terms?",o:["AND","OR","NOT","Quotation marks"],a:1},
+{q:"Which study type is placed immediately below systematic review in the lecture pyramid?",o:["Case control study","Randomized controlled trial","Case report/ case series","Cohort study"],a:1},
+{q:"In the hypertension example, what is the intervention?",o:["Selecting patients with hypertension","Following the usual diet","Measuring the blood pressure","Reducing salt intake"],a:3},
+{q:"Which resource offers a broad but less precise search?",o:["CINAHL","Google Scholar","Cochrane Library","PubMed/ MEDLINE"],a:1},
+{q:"A nurse wants results containing both hypertension and diet. Which search is best?",o:["hypertension AND diet","hypertension OR diet","diet NOT hypertension","hypertension NOT diet"],a:0},
+{q:"According to the evidence pyramid, a cohort study ranks above a randomized controlled trial.",o:["True","False"],a:1},
+{q:"Which source is especially suitable for finding systematic reviews?",o:["Cochrane Library","Google Scholar","CINAHL","PubMed/ MEDLINE"],a:0},
+{q:"What should be done first when screening retrieved articles for relevance?",o:["Screen titles and abstracts","Retrieve all available full texts","Export every search result","Update the clinical protocol"],a:0},
+{q:"Which element of PICO is represented by pressure injury rates in the ICU example?",o:["Comparison","Intervention","Patient/ Problem","Outcome"],a:3},
+{q:"What is the purpose of using quotation marks around 'gestational diabetes'?",o:["To limit results to recent studies","To search for the exact phrase","To exclude the phrase from results","To combine two alternative terms"],a:1},
+{q:"Relying only on abstracts is a substitute for retrieving the full text of selected articles.",o:["True","False"],a:1},
+{q:"Which search expression excludes ketogenic diets from results about diet?",o:["diet OR ketogenic","diet AND ketogenic","diet NOT ketogenic","\"diet ketogenic\""],a:2},
+{q:"Which study design is placed lowest in the lecture evidence hierarchy?",o:["Cohort study","Randomized controlled trial","Case report/ case series","Case control study"],a:2},
+{q:"Which set contains only the search filters listed in the lecture?",o:["Language, title, reference manager","Publication date, study type, language","Database, study type, search operator","Keywords, synonyms, publication date"],a:1},
+{q:"In the ICU PICO example, what is the comparison intervention?",o:["Reducing pressure injury rates","Updating the ICU turning protocol","Repositioning every 2 hours","Repositioning every 4 hours"],a:3},
+{q:"Which tool can help organize retrieved research articles?",o:["CINAHL","PubMed","MeSH","Zotero"],a:3},
+{q:"Which approach best helps identify search terms from a PICO question?",o:["Apply filters before defining the problem","Retrieve articles before choosing terms","Extract keywords and use synonyms","Select a database and avoid synonyms"],a:2},
+{q:"Ignoring systematic reviews is listed as a common mistake in evidence searching.",o:["True","False"],a:0},
+{q:"Which type of evidence is at the top of the lecture evidence pyramid?",o:["Systematic review","Randomized controlled trial","Cohort study","Meta-analysis"],a:3},
+{q:"Which evidence is recommended for the ICU repositioning question?",o:["Case series on dietary interventions","Cohort studies of hypertension patients","Case reports on individual ICU patients","Systematic reviews of turning frequency"],a:3},
+{q:"Which database is identified for medical and nursing research?",o:["PubMed/ MEDLINE","Google Scholar","Cochrane Library","Mendeley"],a:0},
+{q:"Which action is proposed for implementing evidence in the ICU example?",o:["Update the ICU turning protocol","Change the search database","Expand the literature search terms","Screen the titles of more articles"],a:0},
+{q:"MeSH terms can be used along with keywords and synonyms in evidence searching.",o:["True","False"],a:0},
+{q:"What is the main benefit of applying filters during a literature search?",o:["Increasing the number of results","Reducing information overload","Replacing the need for keywords","Excluding all secondary evidence"],a:1},
+{q:"What should be assessed when critically evaluating search results?",o:["Title length and author count","Publication language and file size","Relevance and quality","Database name and search speed"],a:2}
+],
+appraise_261_300:[
+{q:"What is the main purpose of critical appraisal of evidence?",o:["To select treatments by preference","To increase the number of studies","To assess the strength of evidence","To avoid evaluating study methods"],a:2},
+{q:"Which aspect of appraisal asks whether study results are close to the truth?",o:["Applicability","Treatment feasibility","Internal validity","Patient preference"],a:2},
+{q:"All published research evidence is suitable for making patient care decisions.",o:["True","False"],a:1},
+{q:"Which factor is most relevant when assessing applicability to a patient?",o:["Concealment of group allocation","Accuracy of outcome measurement","Blinding of outcome assessors","Similarity to the study subjects"],a:3},
+{q:"What should be considered when evaluating the results of a therapeutic trial?",o:["Size and location of the hospital","Size and precision of the effect","Length and format of the report","Number and type of researchers"],a:1},
+{q:"What is the best initial method for obtaining representative study subjects?",o:["Selection by treatment preference","Selection after outcomes are known","Selection from the treatment group","Random selection from the population"],a:3},
+{q:"Group allocation should be random and concealed.",o:["True","False"],a:0},
+{q:"Which question addresses internal validity rather than applicability?",o:["Is the treatment feasible in practice?","Do patients desire the treatment?","Do the benefits outweigh the risks?","Were the groups comparable?"],a:3},
+{q:"What should be applied when selecting subjects for a representative study?",o:["Selection criteria based on final results","Different outcome measures for each group","Relevant inclusion and exclusion criteria","Treatment preferences of the assessors"],a:2},
+{q:"Why should study groups be sufficiently large?",o:["To provide a representative sample","To replace random group allocation","To remove the need for a control group","To eliminate the need for blinding"],a:0},
+{q:"Comparable groups may receive different additional tests without affecting trial validity.",o:["True","False"],a:1},
+{q:"Apart from the intervention, how should treatment and control groups be managed?",o:["They should follow different regimens.","They should be assessed differently.","They should be treated equally.","They should receive different tests."],a:2},
+{q:"In a controlled trial, what should be the only difference between the groups?",o:["The treatment being tested","The method of measuring outcomes","The care given apart from treatment","The additional tests provided"],a:0},
+{q:"How should a placebo or control treatment be administered?",o:["In a regimen identical to the actual treatment","In a regimen based on patient preference","In a regimen selected after outcome assessment","In a regimen different from the actual treatment"],a:0},
+{q:"Which situation can introduce bias when participants leave a trial?",o:["Their original groups are retained.","Their data are not accounted for.","Their group allocation is concealed.","Their outcomes are measured equally."],a:1},
+{q:"The intention-to-treat principle requires analysis in the groups originally assigned.",o:["True","False"],a:0},
+{q:"Why can unaccounted withdrawals make the remaining groups less comparable?",o:["Those remaining receive identical tests.","The original allocation was concealed.","The control treatment resembles a placebo.","Those leaving may share a characteristic."],a:3},
+{q:"Which pair of factors can directly affect the accuracy of outcome measurement?",o:["Inclusion criteria and clinical applicability","Treatment feasibility and patient preference","Measurement bias and measurement error","Sample size and treatment desirability"],a:2},
+{q:"What may happen if subjects know which treatment group they are in?",o:["Their sample becomes more representative.","Their reporting of symptoms may change.","Their treatment regimen becomes a placebo.","Their original allocation becomes random."],a:1},
+{q:"In a double-blind trial, only the outcome assessors are unaware of group allocation.",o:["True","False"],a:1},
+{q:"An assessor records results differently because they know the treatment group. This is:",o:["Measurement bias","Clinical applicability","Chance variation","Random allocation"],a:0},
+{q:"Who is blinded to group allocation in a double-blind trial?",o:["Outcome assessors but not subjects","Subjects and outcome assessors","Neither subjects nor outcome assessors","Subjects but not outcome assessors"],a:1},
+{q:"Which practice helps prevent measurement error between trial groups?",o:["Using the same measurement methods","Using methods selected by each group","Using different methods for each group","Changing methods after group allocation"],a:0},
+{q:"Knowing the assigned group may influence compliance with the treatment regimen.",o:["True","False"],a:0},
+{q:"What is the main basis of the placebo effect?",o:["Differences in measurement methods","Random variation in group selection","Expectation that treatment will work","Concealment of treatment allocation"],a:2},
+{q:"Which control is recommended in an RCT whenever it is practical?",o:["An openly identified sham procedure","A different outcome measurement strategy","An indistinguishable placebo","A visibly different placebo"],a:2},
+{q:"A treatment compared with no treatment may show an effect due to patient expectations.",o:["True","False"],a:0},
+{q:"Which is NOT one of the three explanations for an observed therapeutic effect?",o:["Treatment feasibility","Bias","The effect of treatment","Chance variation"],a:0},
+{q:"After bias has been excluded, which alternative explanation should be considered?",o:["Treatment feasibility","Chance variation","Sample representativeness","Patient preference"],a:1},
+{q:"What measure is commonly reported to assess chance variation in trial results?",o:["The treatment regimen","The sample selection method","The p-value","The group allocation method"],a:2},
+{q:"A p-value of 0.20 is below the conventional threshold of statistical significance.",o:["True","False"],a:1},
+{q:"What is the conventional threshold for statistical significance?",o:["0.20","0.10","0.01","0.05"],a:3},
+{q:"Which p-value provides the strongest evidence against the null hypothesis?",o:["0.001","0.20","0.04","0.08"],a:0},
+{q:"A p-value very close to 0.05 is considered marginal.",o:["True","False"],a:0},
+{q:"A trial reports p= 0.03. How is this result classified using the 0.05 threshold?",o:["Evidence of measurement error","Statistically significant","Statistically non-significant","Evidence of measurement bias"],a:1},
+{q:"What is the appropriate decision when a trial reports p= 0.15?",o:["Exclude all chance variation","Reject the null hypothesis","Conclude that measurement was biased","Fail to reject the null hypothesis"],a:3},
+{q:"A large p-value indicates strong evidence against the null hypothesis.",o:["True","False"],a:1},
+{q:"Why should authors report the actual p-value?",o:["To show that all subjects were accounted for","To let readers draw their own conclusions","To establish that the groups were randomized","To demonstrate that the treatment is feasible"],a:1},
+{q:"Which situation most directly limits applicability despite valid study results?",o:["The outcomes are measured in the same way.","The assessors are blinded to allocation.","The groups are comparable at baseline.","The treatment is not feasible in practice."],a:3},
+{q:"When judging applicability, how should treatment benefits compare with risks?",o:["Benefits should outweigh risks","Benefits should be lower than risks","Benefits should equal risks","Benefits should be assessed without risks"],a:0}
+],
+diag_301_315:[
+{q:"A patient has a disease and receives a positive test result. How is this result classified?",o:["True negative","False negative","False positive","True positive"],a:3},
+{q:"A disease-free patient receives a positive test result. What does this represent?",o:["True negative","True positive","False negative","False positive"],a:3},
+{q:"A false negative occurs when a patient has the disease but the test result is negative.",o:["True","False"],a:0},
+{q:"Which measure reflects a test's ability to identify patients who actually have a disease?",o:["False positive count","True negative count","Specificity","Sensitivity"],a:3},
+{q:"What is the main consequence of using a test with low sensitivity?",o:["Missing existing disease","Reducing false positives","Increasing true negatives","Overdiagnosing healthy patients"],a:0},
+{q:"Which formula is used to calculate sensitivity(%)?",o:["TN/(TN+ FN) × 100","TP/(TP+ FN) × 100","TP/(TP+ FP) × 100","TN/(TN+ FP) × 100"],a:1},
+{q:"A test detects 72 of 90 patients with a disease. What is its sensitivity?",o:["72%","80%","90%","20%"],a:1},
+{q:"A test with 100% sensitivity correctly identifies every patient without the disease.",o:["True","False"],a:1},
+{q:"Which formula is used to calculate specificity(%)?",o:["FN/(TP+ FN) × 100","TP/(TP+ FN) × 100","TN/(TN+ FP) × 100","FP/(TN+ FP) × 100"],a:2},
+{q:"Among 200 patients without disease, 30 test positive. What is the specificity?",o:["15%","90%","85%","70%"],a:2},
+{q:"A test with 80% specificity produces false positive results in 20% of disease-free patients.",o:["True","False"],a:0},
+{q:"Low specificity may lead to which clinical consequence?",o:["Unnecessary medical procedures","More accurate negative results","Failure to detect existing disease","Fewer false positive results"],a:0},
+{q:"After a positive result on a highly sensitive, low-specificity test, which test is recommended next?",o:["Low sensitivity, low specificity","Low sensitivity, high specificity","High sensitivity, low specificity","A repeat of the first test only"],a:1},
+{q:"Which combination should guide a clinical decision when applying evidence?",o:["Appraised evidence, expertise and patient values","Clinical skills, staffing and hospital structure","Research results, policies and equipment","Patient preferences, timelines and feedback"],a:0},
+{q:"Low specificity mainly increases the risk of missing patients who have the disease.",o:["True","False"],a:1}
+],
+apply_316_340:[
+{q:"Which of the following belongs to the patient component of a clinical decision?",o:["Critical appraisal","Clinical expertise","Patient expectations","Research synthesis"],a:2},
+{q:"What is the first action when applying research evidence into clinical practice?",o:["Evaluate the impact of a practice change","Disseminate the findings to colleagues","Reward staff for sustained change","Translate evidence into clinical actions"],a:3},
+{q:"What does an organizational health policy usually provide?",o:["General rules for practice","Statistical estimates of treatment effects","Detailed actions for each care stage","Records of deviations from care plans"],a:0},
+{q:"Which tool specifies multidisciplinary care actions for a defined patient group over a set period?",o:["Meta-analysis","Health policy","Integrative review","Clinical pathway"],a:3},
+{q:"Organizational health policies should be reviewed and updated regularly.",o:["True","False"],a:0},
+{q:"What is a primary aim of clinical pathways?",o:["Replace clinical expertise with research findings","Improve continuity and coordination of care","Limit communication between care disciplines","Measure the sensitivity of clinical tests"],a:1},
+{q:"Clinical pathways are designed for patients without a defined condition or care period.",o:["True","False"],a:1},
+{q:"Which component of a clinical pathway documents deviations for analysis?",o:["Categories of care","Timeline","Variance record","Long-term outcome criteria"],a:2},
+{q:"How can a bedside nurse use evidence-based practice (EBP)?",o:["Conduct research before using any evidence","Replace patient values with unit policies","Apply findings without critical appraisal","Develop projects to improve practice"],a:3},
+{q:"Which resource synthesizes relevant published studies to offer generalizations about an issue?",o:["Integrative review","Variance record","Clinical pathway","Health policy"],a:0},
+{q:"Which type of review attempts to cover all available research on a specific clinical question?",o:["Clinical practice guideline","Systematic review","Organizational policy","Integrative review"],a:1},
+{q:"A systematic review is limited to a general literature review rather than actual research studies.",o:["True","False"],a:1},
+{q:"Which approach statistically combines study results to estimate intervention effects?",o:["Variance analysis","Clinical pathway","Meta-analysis","Integrative review"],a:2},
+{q:"Why does a meta-analysis include similar or identical studies?",o:["To identify patient concerns and preferences","To document deviations in patient care","To define the organization's general rules","To permit statistical comparison"],a:3},
+{q:"Clinical practice guidelines (CPGs) are primarily based on which resource?",o:["Systematic reviews","Staff feedback","Variance records","Organizational timelines"],a:0},
+{q:"Clinical practice guidelines may guide decisions about diagnosis, treatment and prevention.",o:["True","False"],a:0},
+{q:"A nurse lacks the skills needed to introduce a new protocol. Which barrier is this?",o:["Resource shortage","Patient preference","Staff factor","Organizational issue"],a:2},
+{q:"A unit cannot obtain the equipment needed for a new protocol. Which barrier is involved?",o:["Staff knowledge","Resource shortage","Clinical expertise","Organizational structure"],a:1},
+{q:"What is the correct order of the main stages of changing clinical practice?",o:["Planning, evaluation, implementation","Implementation, planning, evaluation","Evaluation, planning, implementation","Planning, implementation, evaluation"],a:3},
+{q:"The how, what and why approach helps identify barriers during the planning stage.",o:["True","False"],a:0},
+{q:"What is the starting point of the planning stage?",o:["Evaluate the impact of change","Diagnose the problem","Apply the new strategy","Set the implementation timeline"],a:1},
+{q:"During implementation, what should be done to keep staff informed of progress?",o:["Revise the clinical question daily","Avoid reporting problems to staff","Provide regular feedback","Delay progress checks until completion"],a:2},
+{q:"Evaluation of the impact of a practice change is completed before its implementation.",o:["True","False"],a:1},
+{q:"In the seven basic EBP steps, what follows collection of the best evidence?",o:["Evaluate the effect on the practice area","Critically analyze and rate the evidence","Implement the practice change if authorized","Share the evidence with peers and colleagues"],a:1},
+{q:"What is the final step in the seven basic steps of implementing EBP?",o:["Share evidence with peers and colleagues","Collect the most pertinent evidence","Integrate evidence with clinical expertise","Evaluate the influence of practice change"],a:0}
+],
+eval_341_370:[
+{q:"What is the main focus of outcome evaluation?",o:["The design of training materials","The delivery of training sessions","Effects on learners and organizations","The selection of trainers and facilitators"],a:2},
+{q:"Evaluation measures and indicators should be based on:",o:["Program objectives","Learner preferences","Training facilities","Delivery costs"],a:0},
+{q:"Outcome evaluation considers whether the desired effects of training were obtained.",o:["True","False"],a:0},
+{q:"Learners rate how favorably they responded to training. Which level is assessed?",o:["Level 4: Results","Level 2: Learning","Level 3: Behavior","Level 1: Reaction"],a:3},
+{q:"Which level assesses the acquisition of knowledge, skills, attitudes and confidence?",o:["Level 1","Level 2","Level 4","Level 5"],a:1},
+{q:"Level 3 assesses learners' reactions to training rather than their application on the job.",o:["True","False"],a:1},
+{q:"Which factor should be considered when choosing an evaluation level?",o:["The number of course titles","The resources and expertise available","The order of training materials","The names of training sponsors"],a:1},
+{q:"When selecting data analysis techniques, what should be considered?",o:["Training facilities and travel costs","Course materials and delivery costs","Learner time and facilitator time","Evaluation level and target audience"],a:3},
+{q:"Which data should be collected based on the chosen evaluation levels?",o:["Baseline data","Travel schedules","Course titles","Training locations"],a:0},
+{q:"Individual evaluation responsibilities should be assigned during planning.",o:["True","False"],a:0},
+{q:"Which method compares learners' performance before and after training?",o:["Customer satisfaction surveys","Observation checklists","Pre-tests and post-tests","Interviews and focus groups"],a:2},
+{q:"Data collection must take place immediately after training at every evaluation level.",o:["True","False"],a:1},
+{q:"Which of the following is a method of data collection rather than a data source?",o:["Learners' supervisors","Training sponsors","Learners' colleagues","Observation checklists"],a:3},
+{q:"Which group is listed as a possible source of evaluation data?",o:["Equipment suppliers","Facility owners","Learners' subordinates","Travel agents"],a:2},
+{q:"The timing of data collection should be based on the level being evaluated.",o:["True","False"],a:0},
+{q:"Which is listed under descriptive statistics for Levels 1 and 2?",o:["Rankings","Performance reviews","Monetary conversion","Training cost calculation"],a:0},
+{q:"Which analysis method is specifically listed under Level 3?",o:["Course ratings","Performance reviews","Return on investment","Monetary benefit calculation"],a:1},
+{q:"Comments from supervisors and colleagues can be used in Level 3 evaluation.",o:["True","False"],a:0},
+{q:"What should be isolated during Level 4 evaluation?",o:["The costs of training materials","The time spent by facilitators","The preferences of course sponsors","Training effects on desired outcomes"],a:3},
+{q:"Which is a quantifiable non-monetary benefit of training?",o:["Employee retention","Organizational reputation","Reduction in equipment costs","Increase in grant revenue"],a:0},
+{q:"Employee morale is classified as a monetary benefit in Level 4 evaluation.",o:["True","False"],a:1},
+{q:"Which of the following is an example of a monetary benefit?",o:["Customer satisfaction","Employee retention","Reduction in personnel costs","Employee morale"],a:2},
+{q:"Which is classified as an intangible benefit in Level 4 evaluation?",o:["Number of clients served","Organizational reputation","Increase in grant revenue","Reduction in equipment costs"],a:1},
+{q:"Level 5 evaluation can be completed without completing Level 4 evaluation.",o:["True","False"],a:1},
+{q:"What does Level 5 evaluation primarily assess?",o:["How favorably learners reacted","How much knowledge learners acquired","Whether benefits outweighed costs","How learners applied their skills at work"],a:2},
+{q:"Fully-loaded training costs include both learner time and facilitator time.",o:["True","False"],a:0},
+{q:"Which activity is required for Level 5 evaluation?",o:["Ranking course ratings","Reviewing learner reactions","Recording learner attitudes","Converting impact data to monetary value"],a:3},
+{q:"Which item is included in fully-loaded training costs?",o:["Employee retention","Travel and lodging","Customer satisfaction","Organizational reputation"],a:1},
+{q:"Reviewing evaluation results excludes identifying areas for improvement.",o:["True","False"],a:1},
+{q:"Which action is part of reviewing outcome evaluation results?",o:["Suggest actions to improve outcomes","Use course ratings as the only measure","Limit evaluation to learner reactions","Exclude costs from future evaluations"],a:0}
+]
+};
+
+const categories = [
+  {id:"ebp", name:"أساسيات الممارسة القائمة على الأدلة", icon:"💡", subs:[
+    {id:"ebp_1_50", name:"مقدمة في EBP و PICOT ", count:50}
+  ]},
+  {id:"research", name:"عملية وأنواع البحث العلمي", icon:"🔬", subs:[
+    {id:"res_51_90", name:"مقدمة في عملية البحث ", count:40},
+    {id:"qq_91_120", name:"البحث الكمي والنوعي )", count:30}
+  ]},
+  {id:"design", name:"تصاميم البحث العلمي", icon:"📐", subs:[
+    {id:"design_121_180", name:"أبحاث الأتراب، الحالات، والتحليل التلوي ", count:60},
+    {id:"rct_181_200", name:"التجارب العشوائية المضبوطة RCT)", count:20}
+  ]},
+  {id:"evidence", name:"البحث عن الأدلة وتقييمها", icon:"🔍", subs:[
+    {id:"search_201_260", name:"البحث واسترجاع أفضل الأدلة ()", count:60},
+    {id:"appraise_261_300", name:"تقييم البحث الكمي ", count:40},
+    {id:"diag_301_315", name:"حساسية وخصوصية الاختبارات التشخيصيه-)", count:15}
+  ]},
+  {id:"app_eval", name:"التطبيق والتقييم", icon:"📊", subs:[
+    {id:"apply_316_340", name:"التطبيق السريري والمبادئ التوجيهية -)", count:25},
+    {id:"eval_341_370", name:"تقييم المخرجات Outcome Evaluation )", count:30}
+  ]}
+];
+
+let pageHistory = ['welcomePage'];
+let currentQuiz = null;
+let correctCount = 0;
+let wrongCount = 0;
+let answeredCount = 0;
+
+function createStars(){
+const bg=document.getElementById('starsBg');
+for(let i=0;i<80;i++){
+const s=document.createElement('div');
+s.className='star';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.animationDelay=Math.random()*3+'s';
+s.style.width=s.style.height=(Math.random()*2+1)+'px';
+bg.appendChild(s);
+}}
+
+function createRays(){
+const rc=document.getElementById('lightRays');
+for(let i=0;i<12;i++){
+const r=document.createElement('div');
+r.className='ray';
+r.style.transform=`rotate(${i*30}deg)`;
+r.style.animationDelay=`${i*0.3}s`;
+rc.appendChild(r);
+}}
+
+function createGoldParticles(){
+const c=document.getElementById('goldParticles');
+for(let i=0;i<20;i++){
+const p=document.createElement('div');
+p.className='gold-particle';
+p.style.left=Math.random()*100+'%';
+p.style.animationDelay=Math.random()*8+'s';
+p.style.animationDuration=(Math.random()*4+6)+'s';
+p.style.width=p.style.height=(Math.random()*3+2)+'px';
+c.appendChild(p);
+}}
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+pageHistory.push(id);
+window.scrollTo({top:0,behavior:'instant'});
+document.documentElement.scrollTop=0;
+document.body.scrollTop=0;
+}
+
+function goBack(){
+if(pageHistory.length>1){
+pageHistory.pop();
+const prev=pageHistory[pageHistory.length-1];
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(prev).classList.add('active');
+window.scrollTo({top:0,behavior:'instant'});
+document.documentElement.scrollTop=0;
+document.body.scrollTop=0;
+}}
+
+function startJourney(){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('categoriesPage').classList.add('active');
+pageHistory=['welcomePage','categoriesPage'];
+window.scrollTo(0,0);
+document.documentElement.scrollTop=0;
+document.body.scrollTop=0;
+}
+
+function renderMainCategories(){
+const c=document.getElementById('mainCategories');
+c.innerHTML='';
+categories.forEach(cat=>{
+const d=document.createElement('div');
+d.className='category-card';
+d.innerHTML=`<span class="category-icon">${cat.icon}</span><span class="category-name">${cat.name}</span><span class="category-arrow">◀</span>`;
+d.onclick=()=>openSubCategories(cat);
+c.appendChild(d);
+})}
+
+function openSubCategories(cat){
+document.getElementById('subPageTitle').textContent=cat.name;
+const c=document.getElementById('subCategoriesContainer');
+c.innerHTML='';
+cat.subs.forEach(sub=>{
+const qs=questionData[sub.id];
+if(!qs || qs.length===0){
+const d=document.createElement('div');
+d.className='empty-section';
+d.innerHTML=`<span class="empty-icon">📭</span>${sub.name}<br><small>قريباً... ضيفي الأسئلة في الكود</small>`;
+c.appendChild(d);
+}else{
+const d=document.createElement('div');
+d.className='category-card';
+d.innerHTML=`<span class="category-icon">📄</span><span class="category-name">${sub.name}</span><span class="category-count">${qs.length} سؤال</span><span class="category-arrow">◀</span>`;
+d.onclick=()=>startQuiz(sub.id,sub.name);
+c.appendChild(d);
+}
+});
+showPage('subCategoriesPage');
+}
+
+function startQuiz(dataId,title){
+const qs=questionData[dataId];
+if(!qs||qs.length===0){
+alert('لا توجد أسئلة متاحة حالياً في هذا القسم!');
+return;
+}
+currentQuiz={questions:qs,total:qs.length,title:title};
+correctCount=0;wrongCount=0;answeredCount=0;
+document.getElementById('quizTitle').textContent=title;
+updateStats();
+updateProgress();
+renderQuestions(qs);
+document.getElementById('resultsBtn').style.display='none';
+showPage('quizPage');
+}
+
+function updateStats(){
+const rem=currentQuiz.total-answeredCount;
+document.getElementById('statRemaining').textContent=rem;
+document.getElementById('statCorrect').textContent=correctCount;
+document.getElementById('statWrong').textContent=wrongCount;
+}
+
+function updateProgress(){
+const pct=Math.round((answeredCount/currentQuiz.total)*100);
+document.getElementById('progressText').textContent=`${answeredCount} / ${currentQuiz.total} — ${pct}%`;
+document.getElementById('progressBar').style.width=pct+'%';
+}
+
+function renderQuestions(qs){
+const c=document.getElementById('questionsContainer');
+c.innerHTML='';
+qs.forEach((q,i)=>{
+const card=document.createElement('div');
+card.className='question-card';
+card.id='qcard-'+i;
+let optsHtml='<ul class="options-list">';
+q.o.forEach((opt,j)=>{
+optsHtml+=`<li class="option" id="opt-${i}-${j}" onclick="selectAnswer(${i},${j})">${String.fromCharCode(1575+j)}) ${opt}</li>`;
+});
+optsHtml+='</ul>';
+card.innerHTML=`<span class="q-number">${i+1}</span><span class="q-text">${q.q}</span>${optsHtml}`;
+c.appendChild(card);
+})}
+
+function selectAnswer(qIdx,optIdx){
+const q=currentQuiz.questions[qIdx];
+const card=document.getElementById('qcard-'+qIdx);
+if(card.classList.contains('answered-correct')||card.classList.contains('answered-wrong'))return;
+const options=card.querySelectorAll('.option');
+options.forEach(o=>o.classList.add('disabled'));
+if(optIdx===q.a){
+card.classList.add('answered-correct');
+document.getElementById('opt-'+qIdx+'-'+optIdx).classList.add('correct');
+correctCount++;
+triggerCelebration3D();
+}else{
+card.classList.add('answered-wrong');
+document.getElementById('opt-'+qIdx+'-'+optIdx).classList.add('wrong');
+document.getElementById('opt-'+qIdx+'-'+q.a).classList.add('correct');
+card.classList.add('shake');
+setTimeout(()=>card.classList.remove('shake'),500);
+wrongCount++;
+}
+answeredCount++;
+updateStats();
+updateProgress();
+if(answeredCount===currentQuiz.total){
+document.getElementById('resultsBtn').style.display='block';
+setTimeout(()=>{document.getElementById('resultsBtn').scrollIntoView({behavior:'smooth',block:'center'});},300);
+}}
+
+function triggerCelebration3D(){
+const cel=document.getElementById('celebration3d');
+cel.innerHTML='';
+const emojis=['🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋'];
+const animations=['explodeUp','flowSide','floatGentle'];
+for(let i=0;i<60;i++){
+const el=document.createElement('div');
+el.className='celeb-item';
+el.textContent=emojis[i % emojis.length];
+const leftPos=Math.random()*95;
+el.style.left=leftPos+'%';
+const size=26+Math.random()*8;
+el.style.fontSize=size+'px';
+const anim=animations[Math.floor(Math.random()*animations.length)];
+el.style.animation=`${anim} ${2.5+Math.random()*1.5}s ease-out forwards`;
+el.style.animationDelay=(Math.random()*0.4)+'s';
+el.style.opacity='0';
+cel.appendChild(el);
+}
+setTimeout(()=>{cel.innerHTML='';},4500);
+}
+
+function showResults(){
+const pct=Math.round((correctCount/currentQuiz.total)*100);
+document.getElementById('resultsScore').textContent=pct+'%';
+document.getElementById('resultsCircle').style.setProperty('--p',pct+'%');
+document.getElementById('resTotal').textContent=currentQuiz.total;
+document.getElementById('resCorrect').textContent=correctCount;
+document.getElementById('resWrong').textContent=wrongCount;
+document.getElementById('resPercent').textContent=pct+'%';
+let msg='';
+if(pct>=90)msg='🌟 أداء رائع. استمر على هذا المستوى المتميز!';
+else if(pct>=75)msg='💪 أداء جيد جداً! راجع الأسئلة اللي غلطت فيها .';
+else if(pct>=50)msg='📚 محتاج تراجع المحاضرة كويس. ركز على الأسئلة الغلط وحاول تفهمها قبل الامتحان.';
+else msg='⚠️ لازم تراجع المحاضرة من الأول. متستسلمش — كل مرة بتحاول بتتعلم أكتر!';
+document.getElementById('resultsMessage').textContent=msg;
+showPage('resultsPage');
+}
+
+createStars();
+createRays();
+createGoldParticles();
+renderMainCategories();
+</script>
+</body>
+</html>
